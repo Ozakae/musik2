@@ -1,0 +1,335 @@
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* Variabel Warna Neon (Sama seperti login) */
+:root {
+    --bg-black: #000000;
+    --bg-card: #0D0D0D;
+    --neon-red: #FF073A;
+    --neon-glow: rgba(255, 7, 58, 0.4);
+    --text-light: #EAEAEA;
+    --text-muted: #888888;
+    --input-bg: #1A1A1A;
+    --input-border: #333333;
+    /* Warna Aksen Tambahan */
+    --neon-yellow: #F0A500;
+    --neon-info: #00BFFF;
+}
+
+/* --- Style Dasar --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-black);
+    color: var(--text-light);
+    padding-bottom: 120px; /* Beri ruang untuk music bar */
+}
+
+h3 {
+    font-weight: 700;
+    color: var(--text-light);
+    text-shadow: 0 0 5px var(--neon-red), 0 0 10px var(--neon-red);
+}
+
+/* --- Navbar --- */
+.navbar-custom {
+    background-color: var(--bg-card);
+    border-bottom: 2px solid var(--neon-red);
+    box-shadow: 0 4px 15px var(--neon-glow);
+    padding: 0.8rem 1rem;
+}
+
+.navbar-custom .navbar-brand {
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+/* --- Tombol Kustom --- */
+.btn {
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-width: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Tombol Utama (Tambah) */
+.btn-neon-primary {
+    background-color: var(--neon-red);
+    border-color: var(--neon-red);
+    color: var(--text-light);
+    box-shadow: 0 0 8px var(--neon-glow);
+}
+.btn-neon-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--neon-glow);
+    background-color: var(--neon-red);
+    border-color: var(--neon-red);
+    color: var(--text-light);
+}
+
+/* Tombol Aksi (Edit, Hapus, dll) */
+.btn-neon-action {
+    background: transparent;
+    border-color: var(--neon-red);
+    color: var(--neon-red);
+}
+.btn-neon-action:hover {
+    background-color: var(--neon-red);
+    color: var(--text-light);
+    box-shadow: 0 0 10px var(--neon-glow);
+}
+
+.btn-neon-warning {
+    background: transparent;
+    border-color: var(--neon-yellow);
+    color: var(--neon-yellow);
+}
+.btn-neon-warning:hover {
+    background-color: var(--neon-yellow);
+    color: var(--bg-black);
+}
+
+.btn-neon-info {
+    background: transparent;
+    border-color: var(--neon-info);
+    color: var(--neon-info);
+}
+.btn-neon-info:hover {
+    background-color: var(--neon-info);
+    color: var(--bg-black);
+}
+
+/* --- Tabel --- */
+.table {
+    background-color: var(--bg-card);
+    border-color: var(--input-border);
+}
+
+.table thead th {
+    color: var(--neon-red);
+    border-bottom: 2px solid var(--neon-red);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    background-color: var(--bg-card);
+}
+
+.table tbody tr {
+    transition: all 0.2s ease-in-out;
+}
+
+.table tbody tr:hover {
+    background-color: var(--input-bg);
+    transform: scale(1.01);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.table td, .table th {
+    border-top: 1px solid var(--input-border);
+}
+
+/* --- Music Player Bar --- */
+#music-bar {
+    background-color: var(--bg-card) !important;
+    border-top: 2px solid var(--neon-red);
+    box-shadow: 0 -4px 15px var(--neon-glow);
+}
+
+/* --- Halaman Tambah Lagu ke Album --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--input-border);
+    border-radius: 1rem;
+    box-shadow: 0 0 25px var(--neon-glow);
+}
+.form-check-input {
+    cursor: pointer;
+    accent-color: var(--neon-red); /* Modern CSS untuk mewarnai checkbox */
+}
+.form-check-input:checked {
+    box-shadow: 0 0 10px var(--neon-glow);
+}
+.form-check-label {
+    cursor: pointer;
+}
+
+.form-check-label {
+    color: #fff !important; /* biar pasti kelihatan di dark theme */
+}
+.form-check-input {
+    accent-color: #ff004c; /* bikin checkboxnya nyala warna merah */
+}
+
+/* --- Tambahan untuk Halaman Form (tambah.php) --- */
+
+/* Judul Form (h2) */
+h2 {
+    font-weight: 700;
+    color: var(--text-light);
+    text-shadow: 0 0 5px var(--neon-red), 0 0 10px var(--neon-red);
+}
+
+/* Styling untuk semua input, select, dan file */
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    border: 2px solid var(--input-border);
+    color: var(--text-light);
+    border-radius: 0.5rem;
+    padding: 0.8rem 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--text-light);
+    border-color: var(--neon-red); /* Border merah saat aktif */
+    box-shadow: 0 0 10px var(--neon-glow); /* Efek glow saat input aktif */
+}
+
+/* Mengubah tampilan "Choose File" pada input file agar sesuai tema */
+.form-control[type="file"]::file-selector-button {
+    background-color: var(--neon-red);
+    color: var(--text-light);
+    border: none;
+    padding: 0.7rem 1rem;
+    border-radius: 0.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control[type="file"]::file-selector-button:hover {
+    box-shadow: 0 0 10px var(--neon-glow);
+}
+
+/* Opsi pada dropdown <select> */
+select option {
+    background-color: var(--bg-card);
+    color: var(--text-light);
+}
+
+/* Kustomisasi Alert Error */
+.alert-danger {
+    background-color: rgba(255, 7, 58, 0.1); /* Latar belakang merah transparan */
+    border: 2px solid var(--neon-red);
+    color: var(--text-light);
+    border-radius: 0.5rem;
+    text-shadow: 0 0 5px var(--neon-glow);
+}
+/* Kelas baru untuk teks info lagu di form */
+.form-song-info {
+    color: var(--text-light) !important; /* Menggunakan warna putih gading */
+    opacity: 0.9; /* Sedikit transparan agar tidak terlalu mencolok */
+}
+
+.album-item a {
+    transition: 0.3s;
+}
+
+.album-item a:hover {
+    color: var(--neon-red);
+    text-shadow: 0 0 10px var(--neon-red);
+}
+
+/* 🌙 Form Styling Tambah/Edit Lagu & Album */
+form.card {
+    background-color: #0D0D0D; /* Warna gelap */
+    color: #fff; /* Warna teks default putih */
+    border: 1px solid #FF073A; /* Neon merah */
+    box-shadow: 0 0 15px rgba(255, 7, 58, 0.3);
+}
+
+.form-label {
+    color: #ffffff; /* Putih untuk teks label */
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    background-color: #1A1A1A;
+    color: #fff;
+    border: 1px solid #FF073A;
+    border-radius: 8px;
+}
+
+.form-control::placeholder {
+    color: #bbb;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #FF073A;
+    box-shadow: 0 0 8px rgba(255, 7, 58, 0.6);
+}
+
+img.rounded {
+    border: 2px solid #FF073A;
+    box-shadow: 0 0 10px rgba(255, 7, 58, 0.4);
+}
+
+/* Tombol biar tetap gaya neon */
+.btn-neon-primary {
+    background-color: transparent;
+    border: 1px solid #FF073A;
+    color: #FF073A;
+    transition: 0.3s;
+}
+
+.btn-neon-primary:hover {
+    background-color: #FF073A;
+    color: #fff;
+}
+
+.btn-neon-action {
+    background-color: transparent;
+    border: 1px solid rgb(255, 0, 0);
+    color: rgb(255, 0, 0);
+    transition: 0.3s;
+}
+
+.btn-neon-action:hover {
+    background-color: rgb(255, 0, 0);
+    color: #000;
+}
+
+/*.album-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.album-item a {
+    color: #fff;
+    text-decoration: none;
+}*/
+
+.me-3{
+    color: var(--neon-red) !important;
+    text-shadow: 0 0 5px var(--neon-red), 0 0 10px var(--neon-red);
+}
+.custom-file-container {
+  background-color: #0D0D0D;
+  border: 1px solid #FF073A;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FF073A;
+  font-family: 'Poppins', sans-serif;
+}
+
+.custom-file-container input[type="file"] {
+  flex: 0 0 auto;
+}
+
+.custom-file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.custom-input {
+ background-color: #000;
+ color: #ff0000;
+ border: #FF073A;
+}

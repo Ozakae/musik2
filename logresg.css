@@ -1,0 +1,114 @@
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* Variabel Warna Neon */
+:root {
+    --bg-black: #000000;         /* Hitam pekat untuk latar belakang */
+    --bg-card: #0D0D0D;         /* Abu-abu sangat gelap untuk card */
+    --neon-red: #FF073A;        /* Merah neon yang menyala */
+    --neon-glow: rgba(255, 7, 58, 0.5); /* Efek cahaya untuk merah neon */
+    --text-light: #EAEAEA;      /* Putih keabuan agar nyaman dibaca */
+    --text-muted: #888888;      /* Abu-abu untuk teks sekunder */
+    --input-bg: #1A1A1A;        /* Latar input field */
+    --input-border: #333333;    /* Border input field */
+}
+
+/* Style Dasar */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-black);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Card Container untuk Login/Register */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--input-border); /* Tambahkan border tipis */
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 0 25px var(--neon-glow); /* Efek cahaya neon di sekeliling card */
+    max-width: 450px;
+    width: 100%;
+}
+
+/* Judul Form (h3) */
+.card h3 {
+    font-weight: 700;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 2rem;
+    /* Efek teks neon untuk judul */
+    text-shadow: 0 0 5px var(--neon-red), 
+                 0 0 10px var(--neon-red);
+}
+
+/* Label untuk Input */
+.form-label {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Input Fields (text, email, password) & Select */
+.form-control {
+    background-color: var(--input-bg);
+    border: 2px solid var(--input-border);
+    color: var(--text-light);
+    border-radius: 0.5rem;
+    padding: 0.8rem 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    background-color: var(--input-bg);
+    color: var(--text-light);
+    border-color: var(--neon-red); /* Border merah saat aktif */
+    box-shadow: 0 0 10px var(--neon-glow); /* Efek glow saat input aktif */
+}
+
+/* Tombol Aksi (Daftar/Login) */
+.btn-custom {
+    background-color: var(--neon-red);
+    color: var(--text-light);
+    font-weight: 700;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    box-shadow: 0 0 10px var(--neon-glow), 
+                0 0 20px rgba(255, 7, 58, 0.3); /* Efek glow untuk tombol */
+}
+
+.btn-custom:hover {
+    background-color: var(--neon-red);
+    color: var(--text-light);
+    transform: scale(1.05); /* Sedikit membesar saat disentuh mouse */
+    box-shadow: 0 0 20px var(--neon-glow),
+                0 0 35px rgba(255, 7, 58, 0.4); /* Glow lebih kuat saat hover */
+}
+
+/* Teks dan Link di bagian bawah card */
+.card p {
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.card a {
+    color: var(--neon-red);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.card a:hover {
+    color: var(--neon-red);
+    text-decoration: none;
+    text-shadow: 0 0 8px var(--neon-glow); /* Efek glow pada teks link saat hover */
+}
