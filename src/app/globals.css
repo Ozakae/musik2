@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #060609;
+  --color-obsidian-soft: #0d0d13;
+  --color-crimson: #ff073a;
+  --color-crimson-bright: #ff2e5b;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  --ambient-rgb: 255 7 58;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #060609;
+  color: #f4f4f6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Dynamic Ambient Obsidian Backdrop */
+.ambient-backdrop {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgb(var(--ambient-rgb) / 0.24), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 90% 10%, rgb(255 7 58 / 0.12), transparent 60%);
+  transition: background-image 900ms ease;
+}
+
+/* Liquid Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(20, 20, 28, 0.78), rgba(10, 10, 15, 0.86));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.glass-dock {
+  background: linear-gradient(135deg, rgba(16, 16, 22, 0.86), rgba(9, 9, 13, 0.92));
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    0 0 40px rgb(var(--ambient-rgb) / 0.18);
+}
+
+.crimson-glow {
+  box-shadow:
+    0 0 20px rgba(255, 7, 58, 0.45),
+    0 0 45px rgba(255, 7, 58, 0.18);
+}
+
+.ambient-halo {
+  box-shadow:
+    0 25px 80px rgb(var(--ambient-rgb) / 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Minimalist Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 7, 58, 0.55);
+}
+
+/* Equalizer Bars Animation for Active Track */
+@keyframes corael-eq {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: corael-eq 0.9s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+  animation-duration: 0.72s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.42s;
+  animation-duration: 0.85s;
+}
